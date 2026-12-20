@@ -1,0 +1,67 @@
+﻿{% extends "base.html" %}
+
+{% block title %}My Registrations | Eventra{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-page">
+    <div class="dashboard-header">
+        <div>
+            <span class="section-label">YOUR EVENTRA EXPERIENCE</span>
+            <h1>My <span>Registrations</span></h1>
+            <p>View your bookings and access your digital event tickets.</p>
+        </div>
+        <a href="{{ url_for('events') }}" class="btn-primary">Explore Events &rarr;</a>
+    </div>
+
+    {% if registrations %}
+        <div class="dashboard-panel">
+            <div class="dashboard-panel-heading">
+                <div>
+                    <span class="section-label">BOOKING HISTORY</span>
+                    <h2>Your Event Tickets</h2>
+                </div>
+                <span>{{ registrations|length }} registration(s)</span>
+            </div>
+
+            <div class="dashboard-registration-list">
+                {% for registration in registrations %}
+                    <article class="dashboard-registration">
+                        <div class="registration-icon">✓</div>
+
+                        <div class="registration-info">
+                            <h3>{{ registration.event.title }}</h3>
+                            <p>{{ registration.event.category }} · {{ registration.event.venue }}</p>
+                            <small>
+                                Event date:
+                                {{ registration.event.event_date.strftime('%d %B %Y · %I:%M %p') }}
+                            </small>
+                            <p>Ticket: {{ registration.ticket_code }}</p>
+                            <small>
+                                Registered:
+                                {{ registration.registration_date.strftime('%d %b %Y') }}
+                            </small>
+                        </div>
+
+                        <div>
+                            <span class="registration-status">{{ registration.status }}</span>
+                            <p>
+                                <a href="{{ url_for('digital_ticket', registration_id=registration.id) }}">
+                                    View Ticket &rarr;
+                                </a>
+                            </p>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        </div>
+    {% else %}
+        <div class="dashboard-panel dashboard-empty">
+            <h2>No registrations yet</h2>
+            <p>You haven't registered for any events. Explore Eventra and find an experience you love.</p>
+            <a href="{{ url_for('events') }}" class="btn-primary">Browse Events</a>
+        </div>
+    {% endif %}
+</section>
+
+{% endblock %}

@@ -1,0 +1,18 @@
+.env
+venv/
+__pycache__/
+instance/*.db
+
+# Local configuration
+.claude/
+.vscode/
+
+# Backup and utility scripts
+main_before_*.py
+create_admin.py
+seed_events.py
+
+# Template and CSS backups
+templates/*_backup.html
+templates/*_before_*.html
+static/*_backup.css

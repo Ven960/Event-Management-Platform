@@ -1,0 +1,240 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Manage Registrations | Eventra{% endblock %}
+
+{% block content %}
+
+<style>
+.admin-registrations-page {
+    max-width: 1250px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.registrations-header {
+    margin-bottom: 30px;
+}
+
+.registrations-header h1 {
+    color: #101827;
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+}
+
+.registrations-header p {
+    color: #687386;
+}
+
+.registrations-summary {
+    background: #ffffff;
+    padding: 22px;
+    border: 1px solid #e8eaf0;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.registrations-summary span {
+    color: #687386;
+    font-size: 0.9rem;
+}
+
+.registrations-summary h2 {
+    color: #101827;
+    font-size: 2rem;
+    margin-top: 8px;
+}
+
+.registration-search {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.registration-search input {
+    flex: 1;
+    min-width: 220px;
+    padding: 13px 15px;
+    border: 1px solid #dce1e8;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.search-btn {
+    background: #d5ad70;
+    color: #101827;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.clear-search {
+    padding: 13px 18px;
+    background: #f1f3f6;
+    color: #354052;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.registrations-table-container {
+    background: #ffffff;
+    border: 1px solid #e8eaf0;
+    border-radius: 14px;
+    padding: 20px;
+    overflow-x: auto;
+}
+
+.registrations-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1050px;
+}
+
+.registrations-table th,
+.registrations-table td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f4;
+    font-size: 0.88rem;
+}
+
+.registrations-table th {
+    background: #f8f9fb;
+    color: #687386;
+}
+
+.registrations-table td {
+    color: #354052;
+}
+
+.ticket-code {
+    color: #98651c;
+    font-weight: 700;
+}
+
+.registration-status,
+.payment-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    background: #eaf5ed;
+    color: #26733b;
+}
+
+.payment-status.pending {
+    background: #fff2dc;
+    color: #98651c;
+}
+
+.empty-registrations {
+    padding: 45px 20px;
+    text-align: center;
+    color: #687386;
+}
+
+@media(max-width: 600px) {
+    .admin-registrations-page {
+        padding: 12px;
+    }
+
+    .registrations-header h1 {
+        font-size: 1.8rem;
+    }
+}
+</style>
+
+<section class="admin-registrations-page">
+
+    <div class="registrations-header">
+        <h1>Manage Registrations</h1>
+        <p>Monitor attendees, event bookings and ticket information.</p>
+    </div>
+
+    <div class="registrations-summary">
+        <span>Total Registrations Found</span>
+        <h2>{{ registrations|length }}</h2>
+    </div>
+
+    <form method="GET" action="{{ url_for('admin_registrations') }}"
+          class="registration-search">
+
+        <input type="text"
+               name="q"
+               placeholder="Search attendee, email, event or ticket code..."
+               value="{{ search_query }}">
+
+        <button type="submit" class="search-btn">Search</button>
+
+        {% if search_query %}
+        <a href="{{ url_for('admin_registrations') }}"
+           class="clear-search">Clear</a>
+        {% endif %}
+
+    </form>
+
+    <div class="registrations-table-container">
+
+        {% if registrations %}
+
+        <table class="registrations-table">
+            <thead>
+                <tr>
+                    <th>Attendee</th>
+                    <th>Email</th>
+                    <th>Event</th>
+                    <th>Event Date</th>
+                    <th>Ticket Code</th>
+                    <th>Registration Date</th>
+                    <th>Status</th>
+                    <th>Payment</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for registration in registrations %}
+                <tr>
+                    <td><strong>{{ registration.user.full_name }}</strong></td>
+                    <td>{{ registration.user.email }}</td>
+                    <td>{{ registration.event.title }}</td>
+                    <td>{{ registration.event.event_date.strftime('%d %b %Y') }}</td>
+                    <td class="ticket-code">{{ registration.ticket_code }}</td>
+                    <td>{{ registration.registration_date.strftime('%d %b %Y') }}</td>
+                    <td>
+                        <span class="registration-status">
+                            {{ registration.status }}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="payment-status {% if registration.payment_status == 'Pending' %}pending{% endif %}">
+                            {{ registration.payment_status }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% else %}
+
+        <div class="empty-registrations">
+            <h3>No registrations found</h3>
+            <p>
+                {% if search_query %}
+                    Try another search term.
+                {% else %}
+                    Customer registrations will appear here.
+                {% endif %}
+            </p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

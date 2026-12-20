@@ -1,0 +1,100 @@
+﻿
+{% extends "base.html" %}
+
+{% block title %}{{ event.title }} | Eventra{% endblock %}
+
+{% block content %}
+
+<section class="detail-hero">
+    <div class="detail-overlay"></div>
+
+    <div class="detail-hero-content reveal">
+        <span class="section-label">EVENT INFORMATION</span>
+        <h1>{{ event.title }}</h1>
+        <p>{{ event.description }}</p>
+    </div>
+</section>
+
+<section class="detail-container">
+
+    <div class="detail-main reveal">
+
+        <img
+            class="detail-image"
+            src="{{ event.image or 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1400&q=90' }}"
+            alt="{{ event.title }}"
+        >
+
+        <div class="detail-description">
+            <span class="section-label">ABOUT THIS EVENT</span>
+
+            <h2>{{ event.title }}</h2>
+
+            <p>{{ event.description }}</p>
+
+            <h3>What to expect</h3>
+
+            <ul>
+                <li>An exciting {{ event.category }} experience</li>
+                <li>Opportunities to meet and connect with people</li>
+                <li>A memorable event atmosphere</li>
+                <li>Professional event organisation</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <aside class="booking-card reveal">
+
+        <span class="section-label">EVENT DETAILS</span>
+
+        <h2>Event Information</h2>
+
+        <div class="booking-detail">
+            <span>Date</span>
+            <strong>{{ event.event_date.strftime('%d %B %Y') }}</strong>
+        </div>
+
+        <div class="booking-detail">
+            <span>Venue</span>
+            <strong>{{ event.venue }}</strong>
+        </div>
+
+        <div class="booking-detail">
+            <span>Category</span>
+            <strong>{{ event.category|title }}</strong>
+        </div>
+
+        <div class="booking-detail">
+            <span>Available Tickets</span>
+            <strong>{{ event.available_tickets }}</strong>
+        </div>
+
+        <div class="ticket-price">
+            <span>Ticket Price</span>
+            <h3>
+                {% if event.ticket_price and event.ticket_price > 0 %}
+                    KSh {{ "{:,.2f}".format(event.ticket_price) }}
+                {% else %}
+                    Free
+                {% endif %}
+            </h3>
+        </div>
+
+        <form method="POST" action="{{ url_for('register_for_event', event_id=event.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="booking-button">
+                Register for This Event &rarr;
+            </button>
+        </form>
+
+        <p class="booking-note">
+            Create an account to continue with registration.
+        </p>
+
+    </aside>
+
+</section>
+
+{% endblock %}
+

@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+
+{% block title %}{% if event %}Edit Event{% else %}Create Event{% endif %} | Eventra{% endblock %}
+
+{% block content %}
+
+<style>
+.event-form-page {
+    max-width: 850px;
+    margin: 45px auto;
+    padding: 20px;
+}
+
+.event-form-card {
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 16px;
+    border: 1px solid #e8eaf0;
+    box-shadow: 0 8px 30px rgba(16, 24, 39, 0.05);
+}
+
+.event-form-heading {
+    margin-bottom: 30px;
+}
+
+.event-form-heading h1 {
+    color: #101827;
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.event-form-heading p {
+    color: #687386;
+}
+
+.event-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.event-form-group {
+    margin-bottom: 20px;
+}
+
+.event-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.event-form-group label {
+    display: block;
+    color: #354052;
+    font-weight: 600;
+    margin-bottom: 9px;
+    font-size: 0.9rem;
+}
+
+.event-form-group input,
+.event-form-group textarea,
+.event-form-group select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #dce1e8;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+    background: #ffffff;
+}
+
+.event-form-group input:focus,
+.event-form-group textarea:focus,
+.event-form-group select:focus {
+    border-color: #d5ad70;
+    box-shadow: 0 0 0 3px rgba(213, 173, 112, 0.13);
+}
+
+.event-form-group textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.event-form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.save-event-btn {
+    background: #d5ad70;
+    color: #101827;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cancel-event-btn {
+    background: #f1f3f6;
+    color: #354052;
+    padding: 14px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+@media(max-width: 650px) {
+    .event-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .event-form-card {
+        padding: 22px;
+    }
+}
+</style>
+
+<section class="event-form-page">
+
+    <div class="event-form-card">
+
+        <div class="event-form-heading">
+            <h1>{% if event %}Edit Event{% else %}Create New Event{% endif %}</h1>
+            <p>
+                {% if event %}
+                    Update the details of this event.
+                {% else %}
+                    Enter the details below to add an event to Eventra.
+                {% endif %}
+            </p>
+        </div>
+
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="event-form-grid">
+
+                <div class="event-form-group full-width">
+                    <label for="title">Event Title *</label>
+                    <input type="text" id="title" name="title"
+                           placeholder="Enter event title"
+                           value="{{ event.title if event else '' }}" required>
+                </div>
+
+                <div class="event-form-group">
+                    <label for="category">Category *</label>
+                    <select id="category" name="category" required>
+                        <option value="">Select category</option>
+                        {% for category in ["Music", "Business", "Technology", "Celebration", "Education", "Sports", "Other"] %}
+                        <option value="{{ category }}"
+                            {% if event and event.category == category %}selected{% endif %}>
+                            {{ category }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="event-form-group">
+                    <label for="event_date">Event Date and Time *</label>
+                    <input type="datetime-local" id="event_date"
+                           name="event_date"
+                           value="{{ event.event_date.strftime('%Y-%m-%dT%H:%M') if event else '' }}"
+                           required>
+                </div>
+
+                <div class="event-form-group full-width">
+                    <label for="venue">Venue *</label>
+                    <input type="text" id="venue" name="venue"
+                           placeholder="Enter event venue"
+                           value="{{ event.venue if event else '' }}" required>
+                </div>
+
+                <div class="event-form-group">
+                    <label for="ticket_price">Ticket Price (KSh)</label>
+                    <input type="number" id="ticket_price" name="ticket_price"
+                           min="0" step="0.01"
+                           value="{{ event.ticket_price if event else 0 }}" required>
+                </div>
+
+                <div class="event-form-group">
+                    <label for="available_tickets">Available Tickets</label>
+                    <input type="number" id="available_tickets"
+                           name="available_tickets" min="0"
+                           value="{{ event.available_tickets if event else 100 }}" required>
+                </div>
+
+                <div class="event-form-group full-width">
+                    <label for="image">Event Image URL (Optional)</label>
+                    <input type="url" id="image" name="image"
+                           placeholder="https://example.com/event-image.jpg"
+                           value="{{ event.image if event and event.image else '' }}">
+                </div>
+
+                <div class="event-form-group full-width">
+                    <label for="description">Event Description *</label>
+                    <textarea id="description" name="description"
+                              placeholder="Describe your event..."
+                              required>{{ event.description if event else '' }}</textarea>
+                </div>
+
+                <div class="event-form-group full-width">
+                    <label for="status">Event Status</label>
+                    <select id="status" name="status">
+                        <option value="Draft"
+                            {% if not event or event.status == "Draft" %}selected{% endif %}>
+                            Draft
+                        </option>
+                        <option value="Published"
+                            {% if event and event.status == "Published" %}selected{% endif %}>
+                            Published
+                        </option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="event-form-actions">
+                <button type="submit" class="save-event-btn">
+                    {% if event %}Update Event{% else %}Create Event{% endif %}
+                </button>
+
+                <a href="{{ url_for('admin_events') }}"
+                   class="cancel-event-btn">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

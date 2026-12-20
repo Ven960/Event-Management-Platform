@@ -1,0 +1,139 @@
+
+{% extends "base.html" %}
+
+{% block title %}Eventra | Discover Extraordinary Events{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content reveal">
+        <span class="eyebrow">EXPERIENCES THAT BRING US TOGETHER</span>
+
+        <h1>Make Every<br>Moment <span>Count.</span></h1>
+
+        <p>
+            Discover incredible experiences, connect with people,
+            and create memories that last a lifetime.
+        </p>
+
+        <div class="hero-actions">
+            <a href="{{ url_for('events') }}" class="btn-primary">
+                Explore Events <span>→</span>
+            </a>
+
+            <a href="{{ url_for('register') }}" class="btn-outline">
+                Host an Event
+            </a>
+        </div>
+
+        <div class="hero-stats">
+            <div>
+                <strong>500+</strong>
+                <small>Events</small>
+            </div>
+            <div>
+                <strong>10K+</strong>
+                <small>Attendees</small>
+            </div>
+            <div>
+                <strong>50+</strong>
+                <small>Organizers</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-caption">
+        <span>DISCOVER. CONNECT. EXPERIENCE.</span>
+    </div>
+</section>
+
+<section class="intro-section reveal">
+    <div class="section-label">WELCOME TO EVENTRA</div>
+
+    <h2>Where extraordinary<br>experiences <span>begin.</span></h2>
+
+    <p>
+        From inspiring conferences and unforgettable concerts
+        to exclusive celebrations, find experiences worth
+        being part of.
+    </p>
+</section>
+
+<section class="featured-section">
+
+    <div class="section-heading reveal">
+        <div>
+            <span class="section-label">CURATED FOR YOU</span>
+            <h2>Featured <span>Events</span></h2>
+        </div>
+
+        <a href="{{ url_for('events') }}" class="view-all">
+            View All Events →
+        </a>
+    </div>
+
+    <div class="event-grid">
+
+        <article class="event-card reveal">
+            <div class="event-image">
+                <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=900&q=85"
+                     alt="Live music concert">
+                <span class="event-category">MUSIC</span>
+            </div>
+
+            <div class="event-info">
+                <span class="event-date">15 JANUARY 2027</span>
+                <h3>Live Music Experience</h3>
+                <p>An unforgettable night of music, energy and entertainment.</p>
+                <a href="{{ url_for('events') }}">Discover Event →</a>
+            </div>
+        </article>
+
+        <article class="event-card reveal">
+            <div class="event-image">
+                <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=85"
+                     alt="Professional business conference">
+                <span class="event-category">BUSINESS</span>
+            </div>
+
+            <div class="event-info">
+                <span class="event-date">22 JANUARY 2027</span>
+                <h3>Business Innovation Summit</h3>
+                <p>Connect with industry leaders and explore new opportunities.</p>
+                <a href="{{ url_for('events') }}">Discover Event →</a>
+            </div>
+        </article>
+
+        <article class="event-card reveal">
+            <div class="event-image">
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=85"
+                     alt="Elegant celebration and wedding event">
+                <span class="event-category">CELEBRATION</span>
+            </div>
+
+            <div class="event-info">
+                <span class="event-date">30 JANUARY 2027</span>
+                <h3>Grand Celebration</h3>
+                <p>Celebrate life's special moments in an extraordinary setting.</p>
+                <a href="{{ url_for('events') }}">Discover Event →</a>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<section class="cta-section reveal">
+    <div>
+        <span class="section-label">YOUR NEXT EXPERIENCE STARTS HERE</span>
+        <h2>Have an event in mind?</h2>
+        <p>Bring your vision to life and invite people to be part of it.</p>
+    </div>
+
+    <a href="{{ url_for('register') }}" class="btn-primary">
+        Get Started →
+    </a>
+</section>
+
+{% endblock %}
